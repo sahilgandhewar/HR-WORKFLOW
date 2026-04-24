@@ -29,6 +29,46 @@ npm run dev
 
 ## 🏗️ Architecture
 
+```mermaid
+graph TD
+    A[App Component] --> B{Workflow Context / useReducer}
+    
+    subgraph UI Components
+        C[Toolbar]
+        D[Node Palette Sidebar]
+        E[Workflow Canvas]
+        F[Node Form Panel]
+        G[Sandbox Panel]
+    end
+    
+    A --> C
+    A --> D
+    A --> E
+    A --> F
+    A --> G
+    
+    B -.->|State & Actions| C
+    B -.->|State & Actions| E
+    B -.->|Selected Node| F
+    B -.->|Graph Data| G
+    
+    subgraph React Flow
+        E --> H[StartNode]
+        E --> I[TaskNode]
+        E --> J[ApprovalNode]
+        E --> K[AutomatedStepNode]
+        E --> L[EndNode]
+    end
+    
+    subgraph Mock API Layer
+        M[GET /automations]
+        N[POST /simulate]
+    end
+    
+    F -->|Fetch Actions| M
+    G -->|Validate Graph| N
+```
+
 ### Tech Stack
 
 | Layer | Technology |
